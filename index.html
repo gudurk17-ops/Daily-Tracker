@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>నా ఖర్చుల పుస్తకం</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Tiro+Telugu&family=Hind+Guntur:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf6ef;
+  --paper: #fffdf8;
+  --ink: #2b2620;
+  --muted: #7a6f5f;
+  --line: #e8dec9;
+  --accent: #c2410c;
+  --accent-soft: #fdebd6;
+  --green: #166534;
+  --green-soft: #dcfce7;
+  --red: #991b1b;
+  --red-soft: #fee2e2;
+  --gold: #a16207;
+  --shadow: 0 4px 20px rgba(80, 60, 30, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Hind Guntur', 'Noto Sans Telugu', sans-serif;
+  background: var(--bg);
+  background-image: 
+    radial-gradient(circle at 20% 10%, rgba(194,65,12,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(161,98,7,0.05) 0%, transparent 50%);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+}
+
+h1 {
+  font-family: 'Tiro Telugu', serif;
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.save-status {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 12px;
+  color: var(--green);
+  background: var(--green-soft);
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: none;
+  font-weight: 500;
+}
+
+.save-status.show { display: inline-block; animation: fadeIn 0.3s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  background: var(--paper);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+
+.tab {
+  flex: 1;
+  min-width: max-content;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab:hover { background: var(--accent-soft); color: var(--accent); }
+.tab.active {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 8px rgba(194,65,12,0.3);
+}
+
+/* Cards */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-family: 'Tiro Telugu', serif;
+  font-size: 22px;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title::before {
+  content: '◆';
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  transition: all 0.2s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+textarea { resize: vertical; min-height: 60px; }
+
+/* Buttons */
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 8px rgba(194,65,12,0.25);
+}
+.btn-primary:hover { background: #9a3409; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: white;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+.btn-secondary:hover { background: var(--bg); border-color: var(--accent); }
+
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid #fca5a5;
+}
+.btn-danger:hover { background: #fecaca; }
+
+.btn-small { padding: 6px 12px; font-size: 13px; }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Summary boxes */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: linear-gradient(135deg, var(--paper), var(--bg));
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.stat-box.green { border-left-color: var(--green); }
+.stat-box.gold { border-left-color: var(--gold); }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-family: 'Tiro Telugu', serif;
+  font-size: 26px;
+  color: var(--ink);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.stat-value.amount::before { content: '₹'; font-size: 18px; color: var(--accent); margin-right: 2px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 14px;
+}
+
+thead { background: var(--accent-soft); }
+
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fdf6e3; }
+
+td.amount {
+  font-weight: 600;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+td.amount.income { color: var(--green); }
+
+.category-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.type-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.type-expense { background: #fee2e2; color: #991b1b; }
+.type-income { background: #dcfce7; color: #166534; }
+.type-advance { background: #fef3c7; color: #92400e; }
+.type-advance_received { background: #d1fae5; color: #065f46; }
+.type-labour_advance { background: #ede9fe; color: #6d28d9; }
+.type-labour_wage { background: #f3e8ff; color: #7c3aed; }
+.type-labour_payment { background: #e0e7ff; color: #4338ca; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Filters */
+.filter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+
+.filter-row label {
+  margin: 0;
+  font-size: 13px;
+}
+
+.filter-row select, .filter-row input {
+  width: auto;
+  min-width: 120px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 38, 32, 0.5);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-overlay.show { display: flex; animation: fadeIn 0.2s; }
+
+.modal {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  border-top: 4px solid var(--red);
+}
+
+.modal h3 {
+  font-family: 'Tiro Telugu', serif;
+  font-size: 22px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.modal p {
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.modal .detail {
+  background: var(--bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 14px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+
+/* Print specific */
+@media print {
+  body { background: white; padding: 0; }
+  .no-print { display: none !important; }
+  .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+  header::before { display: none; }
+  .stat-box { break-inside: avoid; }
+  table { font-size: 12px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body { padding: 10px; font-size: 15px; }
+  h1 { font-size: 22px; }
+  .card { padding: 18px; }
+  .card-title { font-size: 18px; }
+  .stat-value { font-size: 22px; }
+  .tab { padding: 8px 12px; font-size: 14px; }
+  th, td { padding: 10px 8px; font-size: 13px; }
+}
+
+/* Print sections - hidden by default, shown only when printing */
+.print-section { display: none; }
+.print-section.print-active { display: block; }
+
+@media print {
+  .screen-only { display: none !important; }
+  .print-section.print-active { display: block !important; }
+}
+
+.print-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.print-header h2 {
+  font-family: 'Tiro Telugu', serif;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.print-header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Quick add entries display */
+.recent-entries {
+  margin-top: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+.recent-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.recent-item:last-child { border-bottom: none; }
+
+.recent-item .info { flex: 1; min-width: 0; }
+.recent-item .desc { font-weight: 500; }
+.recent-item .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.recent-item .amt { font-weight: 600; color: var(--red); white-space: nowrap; }
+.recent-item .amt.income { color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <div class="save-status" id="saveStatus">✓ Save అయ్యింది</div>
+  <h1>నా ఖర్చుల పుస్తకం</h1>
+  <div class="tagline">రోజువారీ ఖర్చులు, ఆదాయం, అడ్వాన్సుల ట్రాకర్ — ఆటోమేటిక్ Save తో</div>
+</header>
+
+<div class="tabs no-print">
+  <button class="tab active" data-tab="add">➕ కొత్త Entry</button>
+  <button class="tab" data-tab="day">రోజు</button>
+  <button class="tab" data-tab="week">వారం</button>
+  <button class="tab" data-tab="month">నెల</button>
+  <button class="tab" data-tab="year">సంవత్సరం</button>
+  <button class="tab" data-tab="category">వర్గం వారీగా</button>
+  <button class="tab" data-tab="advance">అడ్వాన్సులు</button>
+  <button class="tab" data-tab="labour">కూలీలు</button>
+</div>
+
+<!-- ADD TAB -->
+<div class="tab-content" id="tab-add">
+  <div class="card">
+    <div class="card-title">కొత్త ఖర్చు / ఆదాయం / అడ్వాన్స్ చేర్చండి</div>
+    
+    <div class="form-grid">
+      <div class="form-field">
+        <label>తేదీ</label>
+        <input type="date" id="entryDate">
+      </div>
+      <div class="form-field">
+        <label>రకం</label>
+        <select id="entryType">
+          <option value="expense">ఖర్చు</option>
+          <option value="income">ఆదాయం</option>
+          <option value="advance">అడ్వాన్స్ ఇచ్చినది</option>
+          <option value="advance_received">అడ్వాన్స్ తిరిగి వచ్చినది</option>
+          <option value="labour_advance">కూలీ అడ్వాన్స్</option>
+          <option value="labour_wage">కూలీ - రోజు కూలి (బకాయి)</option>
+          <option value="labour_payment">కూలీ - Pay చేసినది</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>మొత్తం (₹)</label>
+        <input type="number" id="entryAmount" placeholder="0" step="0.01" min="0">
+      </div>
+      <div class="form-field">
+        <label>వర్గం</label>
+        <input type="text" id="entryCategory" list="categoryList" placeholder="ఉదా: కిరాణా, రవాణా">
+        <datalist id="categoryList"></datalist>
+      </div>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-field" style="grid-column: 1 / -1;">
+        <label>వివరం</label>
+        <input type="text" id="entryDesc" placeholder="ఏమి కొన్నారు / ఎందుకు ఖర్చయ్యింది">
+      </div>
+    </div>
+
+    <div class="form-grid" id="advanceFields" style="display:none;">
+      <div class="form-field">
+        <label>వ్యక్తి / కూలీ పేరు</label>
+        <input type="text" id="entryPerson" list="personList" placeholder="పేరు">
+        <datalist id="personList"></datalist>
+      </div>
+      <div class="form-field">
+        <label>తేదీ (ఐచ్ఛికం)</label>
+        <input type="date" id="entryDueDate">
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field" style="grid-column: 1 / -1;">
+        <label>నోట్స్ (ఐచ్ఛికం)</label>
+        <textarea id="entryNotes" placeholder="అదనపు వివరాలు..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="addEntry()">✓ Save చేయండి</button>
+      <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ఇటీవలి Entries (చివరి 10)</div>
+    <div class="recent-entries" id="recentList"></div>
+  </div>
+</div>
+
+<!-- DAY TAB -->
+<div class="tab-content" id="tab-day" style="display:none;">
+  <div class="card">
+    <div class="card-title">రోజువారీ సారాంశం</div>
+    <div class="filter-row no-print">
+      <label>తేదీ ఎంచుకోండి:</label>
+      <input type="date" id="dayFilter">
+      <button class="btn btn-secondary btn-small" onclick="printSection('day')">🖨️ Print / PDF</button>
+    </div>
+    <div id="daySummary"></div>
+  </div>
+</div>
+
+<!-- WEEK TAB -->
+<div class="tab-content" id="tab-week" style="display:none;">
+  <div class="card">
+    <div class="card-title">వారపు సారాంశం</div>
+    <div class="filter-row no-print">
+      <label>వారం (ఏదైనా తేదీ ఎంచుకోండి):</label>
+      <input type="date" id="weekFilter">
+      <button class="btn btn-secondary btn-small" onclick="printSection('week')">🖨️ Print / PDF</button>
+    </div>
+    <div id="weekSummary"></div>
+  </div>
+</div>
+
+<!-- MONTH TAB -->
+<div class="tab-content" id="tab-month" style="display:none;">
+  <div class="card">
+    <div class="card-title">నెలవారీ సారాంశం</div>
+    <div class="filter-row no-print">
+      <label>నెల:</label>
+      <input type="month" id="monthFilter">
+      <button class="btn btn-secondary btn-small" onclick="printSection('month')">🖨️ Print / PDF</button>
+    </div>
+    <div id="monthSummary"></div>
+  </div>
+</div>
+
+<!-- YEAR TAB -->
+<div class="tab-content" id="tab-year" style="display:none;">
+  <div class="card">
+    <div class="card-title">సంవత్సర సారాంశం</div>
+    <div class="filter-row no-print">
+      <label>సంవత్సరం:</label>
+      <select id="yearFilter"></select>
+      <button class="btn btn-secondary btn-small" onclick="printSection('year')">🖨️ Print / PDF</button>
+    </div>
+    <div id="yearSummary"></div>
+  </div>
+</div>
+
+<!-- CATEGORY TAB -->
+<div class="tab-content" id="tab-category" style="display:none;">
+  <div class="card">
+    <div class="card-title">వర్గం వారీగా ఖర్చులు</div>
+    <div class="filter-row no-print">
+      <label>కాలవ్యవధి:</label>
+      <select id="catPeriod">
+        <option value="all">అన్నీ</option>
+        <option value="day">ఈ రోజు</option>
+        <option value="week">ఈ వారం</option>
+        <option value="month">ఈ నెల</option>
+        <option value="year">ఈ సంవత్సరం</option>
+      </select>
+      <button class="btn btn-secondary btn-small" onclick="printSection('category')">🖨️ Print / PDF</button>
+    </div>
+    <div id="categorySummary"></div>
+  </div>
+</div>
+
+<!-- ADVANCE TAB -->
+<div class="tab-content" id="tab-advance" style="display:none;">
+  <div class="card">
+    <div class="card-title">అడ్వాన్సులు (ఇచ్చినవి / తిరిగి వచ్చినవి)</div>
+    <div class="filter-row no-print">
+      <button class="btn btn-secondary btn-small" onclick="printSection('advance')">🖨️ Print / PDF</button>
+    </div>
+    <div id="advanceSummary"></div>
+  </div>
+</div>
+
+<!-- LABOUR TAB -->
+<div class="tab-content" id="tab-labour" style="display:none;">
+  <div class="card">
+    <div class="card-title">కూలీల ఖాతా</div>
+    <div class="filter-row no-print">
+      <label>కూలీ పేరు:</label>
+      <select id="labourFilter">
+        <option value="">అందరూ</option>
+      </select>
+      <button class="btn btn-secondary btn-small" onclick="printSection('labour')">🖨️ Print / PDF</button>
+    </div>
+    <div id="labourSummary"></div>
+  </div>
+</div>
+
+<!-- All Data / Settings -->
+<div class="card no-print">
+  <div class="card-title">Data Management</div>
+  <div class="btn-row">
+    <button class="btn btn-secondary btn-small" onclick="exportData()">💾 Backup (JSON)</button>
+  </div>
+  <p style="margin-top:10px; font-size:13px; color:var(--muted);">
+    ⓘ మీ data మీ browser లో safe గా save అవుతుంది. Backup file ని save చేసి safe గా ఉంచుకోండి.
+  </p>
+</div>
+
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h3>⚠️ Delete చేయాలా?</h3>
+    <p>ఈ entry ని తీసేయాలని మీరు ఖచ్చితంగా అనుకుంటున్నారా?</p>
+    <div class="detail" id="deleteDetail"></div>
+    <p style="font-size:13px; color:var(--muted);">ఈ చర్య తిరిగి మార్చలేరు.</p>
+    <div class="modal-buttons">
+      <button class="btn btn-secondary" onclick="closeDeleteModal()">వద్దు, Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">అవును, Delete చేయండి</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal" style="max-width: 520px; border-top-color: var(--accent);">
+    <h3 style="color: var(--accent);">✏️ Entry Edit చేయండి</h3>
+    
+    <div class="form-grid" style="margin-top: 14px;">
+      <div class="form-field">
+        <label>తేదీ</label>
+        <input type="date" id="editDate">
+      </div>
+      <div class="form-field">
+        <label>రకం</label>
+        <select id="editType">
+          <option value="expense">ఖర్చు</option>
+          <option value="income">ఆదాయం</option>
+          <option value="advance">అడ్వాన్స్ ఇచ్చినది</option>
+          <option value="advance_received">అడ్వాన్స్ తిరిగి వచ్చినది</option>
+          <option value="labour_advance">కూలీ అడ్వాన్స్</option>
+          <option value="labour_wage">కూలీ - రోజు కూలి (బకాయి)</option>
+          <option value="labour_payment">కూలీ - Pay చేసినది</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-field">
+        <label>మొత్తం (₹)</label>
+        <input type="number" id="editAmount" step="0.01" min="0">
+      </div>
+      <div class="form-field">
+        <label>వర్గం</label>
+        <input type="text" id="editCategory" list="categoryList">
+      </div>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-field" style="grid-column: 1 / -1;">
+        <label>వివరం</label>
+        <input type="text" id="editDesc">
+      </div>
+    </div>
+    
+    <div class="form-grid" id="editPersonFields" style="display:none;">
+      <div class="form-field">
+        <label>వ్యక్తి / కూలీ పేరు</label>
+        <input type="text" id="editPerson" list="personList">
+      </div>
+      <div class="form-field">
+        <label>తేదీ (ఐచ్ఛికం)</label>
+        <input type="date" id="editDueDate">
+      </div>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-field" style="grid-column: 1 / -1;">
+        <label>నోట్స్</label>
+        <textarea id="editNotes"></textarea>
+      </div>
+    </div>
+    
+    <div class="modal-buttons">
+      <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEdit()">✓ Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT SECTIONS (hidden, used for PDF) -->
+<div id="printArea"></div>
+
+<script>
+// ============== STATE & STORAGE ==============
+const STORAGE_KEY = 'telugu_expense_tracker_v1';
+let entries = [];
+let pendingDelete = null;
+let currentTab = 'add';
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) entries = JSON.parse(raw);
+  } catch(e) { entries = []; }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  showSaveStatus();
+}
+
+function showSaveStatus() {
+  const el = document.getElementById('saveStatus');
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 1500);
+}
+
+// ============== HELPERS ==============
+function fmt(n) {
+  return Number(n).toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+}
+
+function todayStr() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+
+function monthStr(date) {
+  const d = new Date(date);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+}
+
+function teluguDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  const months = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function typeLabel(type) {
+  return {
+    expense: 'ఖర్చు',
+    income: 'ఆదాయం',
+    advance: 'అడ్వాన్స్ ఇచ్చినది',
+    advance_received: 'అడ్వాన్స్ తిరిగి వచ్చినది',
+    labour_advance: 'కూలీ అడ్వాన్స్',
+    labour_wage: 'కూలీ - రోజు కూలి',
+    labour_payment: 'కూలీ - Pay చేసినది'
+  }[type] || type;
+}
+
+function getWeekRange(dateStr) {
+  const d = new Date(dateStr);
+  const day = d.getDay();
+  const start = new Date(d);
+  start.setDate(d.getDate() - day);
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  return {start: start.toISOString().split('T')[0], end: end.toISOString().split('T')[0]};
+}
+
+// ============== TABS ==============
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+    const tabId = btn.dataset.tab;
+    document.getElementById('tab-' + tabId).style.display = 'block';
+    currentTab = tabId;
+    renderCurrentTab();
+  });
+});
+
+function renderCurrentTab() {
+  switch(currentTab) {
+    case 'day': renderDay(); break;
+    case 'week': renderWeek(); break;
+    case 'month': renderMonth(); break;
+    case 'year': renderYear(); break;
+    case 'category': renderCategory(); break;
+    case 'advance': renderAdvance(); break;
+    case 'labour': renderLabour(); break;
+    case 'add': renderRecent(); break;
+  }
+}
+
+// ============== AUTO-SAVE FORM ==============
+const formFields = ['entryDate','entryType','entryAmount','entryCategory','entryDesc','entryPerson','entryDueDate','entryNotes'];
+
+function saveDraft() {
+  const draft = {};
+  formFields.forEach(f => draft[f] = document.getElementById(f).value);
+  localStorage.setItem(STORAGE_KEY + '_draft', JSON.stringify(draft));
+  showSaveStatus();
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY + '_draft');
+    if (raw) {
+      const draft = JSON.parse(raw);
+      formFields.forEach(f => {
+        if (draft[f] !== undefined) document.getElementById(f).value = draft[f];
+      });
+    }
+  } catch(e) {}
+}
+
+function clearDraft() {
+  localStorage.removeItem(STORAGE_KEY + '_draft');
+}
+
+formFields.forEach(f => {
+  const el = document.getElementById(f);
+  el.addEventListener('input', saveDraft);
+  el.addEventListener('change', saveDraft);
+});
+
+// Show/hide advance fields
+document.getElementById('entryType').addEventListener('change', (e) => {
+  const v = e.target.value;
+  const needsPerson = v === 'advance' || v === 'advance_received' || 
+                       v === 'labour_advance' || v === 'labour_wage' || v === 'labour_payment';
+  document.getElementById('advanceFields').style.display = needsPerson ? 'grid' : 'none';
+  
+  // Auto-fill category for labour types
+  const catEl = document.getElementById('entryCategory');
+  if (v === 'labour_advance' || v === 'labour_wage' || v === 'labour_payment') {
+    if (!catEl.value || catEl.value === 'ఇతర') catEl.value = 'కూలీలు';
+  }
+});
+
+// ============== ADD ENTRY ==============
+function addEntry() {
+  const date = document.getElementById('entryDate').value;
+  const type = document.getElementById('entryType').value;
+  const amount = parseFloat(document.getElementById('entryAmount').value);
+  const category = document.getElementById('entryCategory').value.trim();
+  const desc = document.getElementById('entryDesc').value.trim();
+  const person = document.getElementById('entryPerson').value.trim();
+  const dueDate = document.getElementById('entryDueDate').value;
+  const notes = document.getElementById('entryNotes').value.trim();
+
+  if (!date) { alert('తేదీ ఎంచుకోండి'); return; }
+  if (!amount || amount <= 0) { alert('సరైన మొత్తం ఇవ్వండి'); return; }
+  if (!desc && !category) { alert('వివరం లేదా వర్గం ఇవ్వండి'); return; }
+
+  const entry = {
+    id: Date.now() + '_' + Math.random().toString(36).substr(2,5),
+    date, type, amount,
+    category: category || 'ఇతర',
+    desc, person, dueDate, notes,
+    createdAt: new Date().toISOString()
+  };
+
+  entries.push(entry);
+  saveData();
+  clearForm();
+  updateCategoryList();
+  renderRecent();
+  alert('✓ Entry save అయ్యింది');
+}
+
+function clearForm() {
+  document.getElementById('entryDate').value = todayStr();
+  document.getElementById('entryType').value = 'expense';
+  document.getElementById('entryAmount').value = '';
+  document.getElementById('entryCategory').value = '';
+  document.getElementById('entryDesc').value = '';
+  document.getElementById('entryPerson').value = '';
+  document.getElementById('entryDueDate').value = '';
+  document.getElementById('entryNotes').value = '';
+  document.getElementById('advanceFields').style.display = 'none';
+  clearDraft();
+}
+
+function updateCategoryList() {
+  const cats = [...new Set(entries.map(e => e.category).filter(Boolean))];
+  const dl = document.getElementById('categoryList');
+  dl.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">`).join('');
+  
+  const persons = [...new Set(entries.map(e => e.person).filter(Boolean))];
+  const pdl = document.getElementById('personList');
+  if (pdl) pdl.innerHTML = persons.map(p => `<option value="${escapeHtml(p)}">`).join('');
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============== DELETE CONFIRMATION ==============
+function askDelete(id) {
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+  pendingDelete = id;
+  const detail = `${teluguDate(entry.date)} • ${typeLabel(entry.type)} • ₹${fmt(entry.amount)}<br><strong>${escapeHtml(entry.desc || entry.category)}</strong>`;
+  document.getElementById('deleteDetail').innerHTML = detail;
+  document.getElementById('deleteModal').classList.add('show');
+}
+
+function closeDeleteModal() {
+  pendingDelete = null;
+  document.getElementById('deleteModal').classList.remove('show');
+}
+
+function confirmDelete() {
+  if (pendingDelete) {
+    entries = entries.filter(e => e.id !== pendingDelete);
+    saveData();
+    pendingDelete = null;
+    document.getElementById('deleteModal').classList.remove('show');
+    renderCurrentTab();
+  }
+}
+
+// ============== EDIT ==============
+let editingId = null;
+
+function openEditModal(id) {
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+  editingId = id;
+  
+  document.getElementById('editDate').value = entry.date || '';
+  document.getElementById('editType').value = entry.type || 'expense';
+  document.getElementById('editAmount').value = entry.amount || '';
+  document.getElementById('editCategory').value = entry.category || '';
+  document.getElementById('editDesc').value = entry.desc || '';
+  document.getElementById('editPerson').value = entry.person || '';
+  document.getElementById('editDueDate').value = entry.dueDate || '';
+  document.getElementById('editNotes').value = entry.notes || '';
+  
+  togglePersonFields(entry.type);
+  document.getElementById('editModal').classList.add('show');
+}
+
+function togglePersonFields(type) {
+  const needsPerson = type === 'advance' || type === 'advance_received' || 
+                       type === 'labour_advance' || type === 'labour_wage' || type === 'labour_payment';
+  document.getElementById('editPersonFields').style.display = needsPerson ? 'grid' : 'none';
+}
+
+function closeEditModal() {
+  editingId = null;
+  document.getElementById('editModal').classList.remove('show');
+}
+
+function saveEdit() {
+  if (!editingId) return;
+  const idx = entries.findIndex(e => e.id === editingId);
+  if (idx === -1) return;
+  
+  const date = document.getElementById('editDate').value;
+  const amount = parseFloat(document.getElementById('editAmount').value);
+  const desc = document.getElementById('editDesc').value.trim();
+  const category = document.getElementById('editCategory').value.trim();
+  
+  if (!date) { alert('తేదీ ఎంచుకోండి'); return; }
+  if (!amount || amount <= 0) { alert('సరైన మొత్తం ఇవ్వండి'); return; }
+  if (!desc && !category) { alert('వివరం లేదా వర్గం ఇవ్వండి'); return; }
+  
+  entries[idx] = {
+    ...entries[idx],
+    date,
+    type: document.getElementById('editType').value,
+    amount,
+    category: category || 'ఇతర',
+    desc,
+    person: document.getElementById('editPerson').value.trim(),
+    dueDate: document.getElementById('editDueDate').value,
+    notes: document.getElementById('editNotes').value.trim(),
+    updatedAt: new Date().toISOString()
+  };
+  
+  saveData();
+  updateCategoryList();
+  closeEditModal();
+  renderCurrentTab();
+}
+
+// Toggle person fields when type changes in edit modal
+document.getElementById('editType').addEventListener('change', (e) => {
+  togglePersonFields(e.target.value);
+});
+
+// ============== RENDER RECENT ==============
+function renderRecent() {
+  const list = document.getElementById('recentList');
+  if (entries.length === 0) {
+    list.innerHTML = '<div class="empty-state">ఇంకా ఏ entry లేదు. పైన form ఉపయోగించి కొత్తది చేర్చండి.</div>';
+    return;
+  }
+  const recent = [...entries].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0,10);
+  list.innerHTML = recent.map(e => `
+    <div class="recent-item">
+      <div class="info">
+        <div class="desc">${escapeHtml(e.desc || e.category)}</div>
+        <div class="meta" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+          <span class="type-tag type-${e.type}">${typeLabel(e.type)}</span>
+          <span style="color:var(--muted);font-size:12px;">${teluguDate(e.date)} • ${escapeHtml(e.category)}</span>
+        </div>
+      </div>
+      <div class="amt ${e.type === 'income' || e.type === 'advance_received' ? 'income' : ''}">${e.type==='income'||e.type==='advance_received'?'+':'-'}₹${fmt(e.amount)}</div>
+      <button class="btn btn-secondary btn-small" onclick="openEditModal('${e.id}')">Edit</button>
+      <button class="btn btn-danger btn-small" onclick="askDelete('${e.id}')">Delete</button>
+    </div>
+  `).join('');
+}
+
+// ============== RENDER HELPERS ==============
+function renderEntriesTable(items, opts={}) {
+  if (items.length === 0) return '<div class="empty-state">ఈ కాలవ్యవధికి ఏ entry లేదు.</div>';
+  
+  const showActions = opts.showActions !== false;
+  const rows = items.map(e => `
+    <tr>
+      <td>${teluguDate(e.date)}</td>
+      <td><span class="type-tag type-${e.type}">${typeLabel(e.type)}</span></td>
+      <td><span class="category-tag">${escapeHtml(e.category)}</span></td>
+      <td>${escapeHtml(e.desc || '-')}${e.person ? '<br><small style="color:var(--muted)">వ్యక్తి: '+escapeHtml(e.person)+'</small>' : ''}${e.notes ? '<br><small style="color:var(--muted)">'+escapeHtml(e.notes)+'</small>' : ''}</td>
+      <td class="amount ${e.type==='income'||e.type==='advance_received'?'income':''}">${e.type==='income'||e.type==='advance_received'?'+':'-'}₹${fmt(e.amount)}</td>
+      ${showActions ? `<td class="no-print" style="white-space:nowrap;"><button class="btn btn-secondary btn-small" onclick="openEditModal('${e.id}')">Edit</button> <button class="btn btn-danger btn-small" onclick="askDelete('${e.id}')">Delete</button></td>` : ''}
+    </tr>
+  `).join('');
+  
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>తేదీ</th><th>రకం</th><th>వర్గం</th><th>వివరం</th><th>మొత్తం</th>
+            ${showActions ? '<th class="no-print">చర్య</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function calcTotals(items) {
+  let expense = 0, income = 0, advGiven = 0, advReceived = 0;
+  let labourAdv = 0, labourWage = 0, labourPaid = 0;
+  items.forEach(e => {
+    if (e.type === 'expense') expense += e.amount;
+    else if (e.type === 'income') income += e.amount;
+    else if (e.type === 'advance') advGiven += e.amount;
+    else if (e.type === 'advance_received') advReceived += e.amount;
+    else if (e.type === 'labour_advance') labourAdv += e.amount;
+    else if (e.type === 'labour_wage') labourWage += e.amount;
+    else if (e.type === 'labour_payment') labourPaid += e.amount;
+  });
+  // మిగులు: pocket లో నుండి actually పోయిన / వచ్చిన డబ్బు
+  // పోయినది: ఖర్చు + అడ్వాన్స్ ఇచ్చినది + కూలీ అడ్వాన్స్ + కూలీకి pay చేసినది
+  // వచ్చినది: ఆదాయం + అడ్వాన్స్ తిరిగి వచ్చినది
+  // (కూలీ - రోజు కూలి అనేది బకాయి only, actual cash out కాదు)
+  const balance = income + advReceived - expense - advGiven - labourAdv - labourPaid;
+  return {expense, income, advGiven, advReceived, labourAdv, labourWage, labourPaid, balance};
+}
+
+function summaryBoxes(t) {
+  const labourPending = (t.labourWage || 0) - (t.labourPaid || 0) - (t.labourAdv || 0);
+  const showLabour = (t.labourAdv || t.labourWage || t.labourPaid);
+  return `
+    <div class="summary-grid">
+      <div class="stat-box"><div class="stat-label">మొత్తం ఖర్చు</div><div class="stat-value amount">${fmt(t.expense)}</div></div>
+      <div class="stat-box green"><div class="stat-label">మొత్తం ఆదాయం</div><div class="stat-value amount">${fmt(t.income)}</div></div>
+      <div class="stat-box gold"><div class="stat-label">మిగులు (అడ్వాన్స్, కూలీలతో కలిపి)</div><div class="stat-value amount" style="color:${t.balance>=0?'var(--green)':'var(--red)'}">${fmt(t.balance)}</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">pocket లో మిగిలిన / తగ్గిన cash</div></div>
+      ${showLabour ? `<div class="stat-box" style="border-left-color:#7c3aed;"><div class="stat-label">కూలీలకు బకాయి</div><div class="stat-value amount" style="color:${labourPending>0?'var(--red)':'var(--green)'}">${fmt(labourPending)}</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">కూలి − Pay చేసినది − అడ్వాన్స్</div></div>` : ''}
+    </div>
+  `;
+}
+
+// ============== DAY ==============
+function renderDay() {
+  const date = document.getElementById('dayFilter').value || todayStr();
+  if (!document.getElementById('dayFilter').value) document.getElementById('dayFilter').value = date;
+  const items = entries.filter(e => e.date === date).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const totals = calcTotals(items);
+  document.getElementById('daySummary').innerHTML = `
+    <h3 style="font-family:'Tiro Telugu',serif;color:var(--accent);margin-bottom:14px;">${teluguDate(date)}</h3>
+    ${summaryBoxes(totals)}
+    ${renderEntriesTable(items)}
+  `;
+}
+
+// ============== WEEK ==============
+function renderWeek() {
+  const ref = document.getElementById('weekFilter').value || todayStr();
+  if (!document.getElementById('weekFilter').value) document.getElementById('weekFilter').value = ref;
+  const range = getWeekRange(ref);
+  const items = entries.filter(e => e.date >= range.start && e.date <= range.end).sort((a,b) => a.date.localeCompare(b.date));
+  const totals = calcTotals(items);
+  
+  // group by day
+  const byDay = {};
+  items.forEach(e => { byDay[e.date] = (byDay[e.date] || 0) + (e.type==='expense' ? e.amount : 0); });
+  let dayBreakdown = '<div class="summary-grid">';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(range.start);
+    d.setDate(d.getDate() + i);
+    const ds = d.toISOString().split('T')[0];
+    dayBreakdown += `<div class="stat-box"><div class="stat-label">${teluguDate(ds).split(' ').slice(0,2).join(' ')}</div><div class="stat-value amount">${fmt(byDay[ds]||0)}</div></div>`;
+  }
+  dayBreakdown += '</div>';
+  
+  document.getElementById('weekSummary').innerHTML = `
+    <h3 style="font-family:'Tiro Telugu',serif;color:var(--accent);margin-bottom:14px;">${teluguDate(range.start)} నుండి ${teluguDate(range.end)} వరకు</h3>
+    ${summaryBoxes(totals)}
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">రోజువారీ ఖర్చు</h4>
+    ${dayBreakdown}
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">అన్ని Entries</h4>
+    ${renderEntriesTable(items)}
+  `;
+}
+
+// ============== MONTH ==============
+function renderMonth() {
+  const m = document.getElementById('monthFilter').value || monthStr(new Date());
+  if (!document.getElementById('monthFilter').value) document.getElementById('monthFilter').value = m;
+  const items = entries.filter(e => e.date.startsWith(m)).sort((a,b) => a.date.localeCompare(b.date));
+  const totals = calcTotals(items);
+  
+  // by category
+  const byCat = {};
+  items.filter(e => e.type === 'expense').forEach(e => { byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
+  const catRows = Object.entries(byCat).sort((a,b) => b[1]-a[1]).map(([c,a]) => `
+    <tr><td><span class="category-tag">${escapeHtml(c)}</span></td><td class="amount">₹${fmt(a)}</td><td>${((a/totals.expense)*100).toFixed(1)}%</td></tr>
+  `).join('');
+  
+  document.getElementById('monthSummary').innerHTML = `
+    <h3 style="font-family:'Tiro Telugu',serif;color:var(--accent);margin-bottom:14px;">${m}</h3>
+    ${summaryBoxes(totals)}
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">వర్గం వారీగా</h4>
+    <div class="table-wrap"><table><thead><tr><th>వర్గం</th><th>మొత్తం</th><th>శాతం</th></tr></thead><tbody>${catRows || '<tr><td colspan="3" class="empty-state">ఏ ఖర్చు లేదు</td></tr>'}</tbody></table></div>
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">అన్ని Entries</h4>
+    ${renderEntriesTable(items)}
+  `;
+}
+
+// ============== YEAR ==============
+function renderYear() {
+  const sel = document.getElementById('yearFilter');
+  const years = [...new Set(entries.map(e => e.date.substring(0,4)))].sort().reverse();
+  const cur = new Date().getFullYear().toString();
+  if (!years.includes(cur)) years.unshift(cur);
+  if (sel.options.length !== years.length) {
+    sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+  }
+  const y = sel.value || cur;
+  sel.value = y;
+  
+  const items = entries.filter(e => e.date.startsWith(y));
+  const totals = calcTotals(items);
+  
+  // by month
+  const byMonth = Array(12).fill(0);
+  const byMonthInc = Array(12).fill(0);
+  const byMonthAdv = Array(12).fill(0);
+  const byMonthAdvR = Array(12).fill(0);
+  items.forEach(e => {
+    const m = parseInt(e.date.substring(5,7)) - 1;
+    if (e.type === 'expense') byMonth[m] += e.amount;
+    else if (e.type === 'income') byMonthInc[m] += e.amount;
+    else if (e.type === 'advance') byMonthAdv[m] += e.amount;
+    else if (e.type === 'advance_received') byMonthAdvR[m] += e.amount;
+  });
+  const months = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+  const monthRows = months.map((mn,i) => {
+    const bal = byMonthInc[i] - byMonth[i] - byMonthAdv[i] + byMonthAdvR[i];
+    return `
+    <tr>
+      <td>${mn}</td>
+      <td class="amount">₹${fmt(byMonth[i])}</td>
+      <td class="amount income">₹${fmt(byMonthInc[i])}</td>
+      <td class="amount" style="color:${bal>=0?'var(--green)':'var(--red)'}">₹${fmt(bal)}</td>
+    </tr>
+  `;
+  }).join('');
+  
+  // by category
+  const byCat = {};
+  items.filter(e => e.type === 'expense').forEach(e => { byCat[e.category] = (byCat[e.category] || 0) + e.amount; });
+  const catRows = Object.entries(byCat).sort((a,b) => b[1]-a[1]).map(([c,a]) => `
+    <tr><td><span class="category-tag">${escapeHtml(c)}</span></td><td class="amount">₹${fmt(a)}</td><td>${totals.expense?((a/totals.expense)*100).toFixed(1):0}%</td></tr>
+  `).join('');
+  
+  document.getElementById('yearSummary').innerHTML = `
+    <h3 style="font-family:'Tiro Telugu',serif;color:var(--accent);margin-bottom:14px;">${y}</h3>
+    ${summaryBoxes(totals)}
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">నెలవారీ సారాంశం</h4>
+    <div class="table-wrap"><table><thead><tr><th>నెల</th><th>ఖర్చు</th><th>ఆదాయం</th><th>మిగులు</th></tr></thead><tbody>${monthRows}</tbody></table></div>
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">వర్గం వారీగా</h4>
+    <div class="table-wrap"><table><thead><tr><th>వర్గం</th><th>మొత్తం</th><th>శాతం</th></tr></thead><tbody>${catRows || '<tr><td colspan="3" class="empty-state">ఏ ఖర్చు లేదు</td></tr>'}</tbody></table></div>
+  `;
+}
+
+// ============== CATEGORY ==============
+function renderCategory() {
+  const period = document.getElementById('catPeriod').value;
+  let items = [...entries];
+  const now = new Date();
+  
+  if (period === 'day') {
+    const t = todayStr();
+    items = items.filter(e => e.date === t);
+  } else if (period === 'week') {
+    const r = getWeekRange(todayStr());
+    items = items.filter(e => e.date >= r.start && e.date <= r.end);
+  } else if (period === 'month') {
+    const m = monthStr(now);
+    items = items.filter(e => e.date.startsWith(m));
+  } else if (period === 'year') {
+    items = items.filter(e => e.date.startsWith(now.getFullYear().toString()));
+  }
+  
+  const expItems = items.filter(e => e.type === 'expense');
+  const total = expItems.reduce((s,e) => s+e.amount, 0);
+  
+  // group
+  const byCat = {};
+  expItems.forEach(e => {
+    if (!byCat[e.category]) byCat[e.category] = {total: 0, items: []};
+    byCat[e.category].total += e.amount;
+    byCat[e.category].items.push(e);
+  });
+  
+  const sorted = Object.entries(byCat).sort((a,b) => b[1].total - a[1].total);
+  
+  if (sorted.length === 0) {
+    document.getElementById('categorySummary').innerHTML = '<div class="empty-state">ఈ కాలవ్యవధికి ఏ ఖర్చు లేదు.</div>';
+    return;
+  }
+  
+  let html = `<div class="stat-box" style="margin-bottom:18px;"><div class="stat-label">మొత్తం ఖర్చు</div><div class="stat-value amount">${fmt(total)}</div></div>`;
+  
+  sorted.forEach(([cat, data]) => {
+    const pct = ((data.total/total)*100).toFixed(1);
+    html += `
+      <div style="margin-bottom:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+        <div style="padding:14px 18px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;">
+          <div><strong style="font-size:16px;color:var(--accent);">${escapeHtml(cat)}</strong> <span style="color:var(--muted);font-size:13px;">(${data.items.length} entries)</span></div>
+          <div style="text-align:right;"><strong style="font-size:18px;">₹${fmt(data.total)}</strong> <span style="color:var(--muted);font-size:13px;">(${pct}%)</span></div>
+        </div>
+        ${renderEntriesTable(data.items.sort((a,b) => b.date.localeCompare(a.date)))}
+      </div>
+    `;
+  });
+  
+  document.getElementById('categorySummary').innerHTML = html;
+}
+
+// ============== ADVANCE ==============
+function renderAdvance() {
+  const given = entries.filter(e => e.type === 'advance').sort((a,b) => b.date.localeCompare(a.date));
+  const received = entries.filter(e => e.type === 'advance_received').sort((a,b) => b.date.localeCompare(a.date));
+  
+  const totalGiven = given.reduce((s,e) => s+e.amount, 0);
+  const totalReceived = received.reduce((s,e) => s+e.amount, 0);
+  
+  // group by person
+  const byPerson = {};
+  given.forEach(e => {
+    const p = e.person || 'తెలియదు';
+    if (!byPerson[p]) byPerson[p] = {given: 0, received: 0, items: []};
+    byPerson[p].given += e.amount;
+    byPerson[p].items.push(e);
+  });
+  received.forEach(e => {
+    const p = e.person || 'తెలియదు';
+    if (!byPerson[p]) byPerson[p] = {given: 0, received: 0, items: []};
+    byPerson[p].received += e.amount;
+    byPerson[p].items.push(e);
+  });
+  
+  const personRows = Object.entries(byPerson).map(([p, d]) => {
+    const bal = d.given - d.received;
+    return `<tr>
+      <td><strong>${escapeHtml(p)}</strong></td>
+      <td class="amount">₹${fmt(d.given)}</td>
+      <td class="amount income">₹${fmt(d.received)}</td>
+      <td class="amount" style="color:${bal>0?'var(--red)':'var(--green)'}"><strong>₹${fmt(bal)}</strong></td>
+    </tr>`;
+  }).join('');
+  
+  document.getElementById('advanceSummary').innerHTML = `
+    <div class="summary-grid">
+      <div class="stat-box"><div class="stat-label">మొత్తం ఇచ్చినది</div><div class="stat-value amount">${fmt(totalGiven)}</div></div>
+      <div class="stat-box green"><div class="stat-label">తిరిగి వచ్చినది</div><div class="stat-value amount">${fmt(totalReceived)}</div></div>
+      <div class="stat-box gold"><div class="stat-label">బకాయి</div><div class="stat-value amount" style="color:${totalGiven-totalReceived>0?'var(--red)':'var(--green)'}">${fmt(totalGiven-totalReceived)}</div></div>
+    </div>
+    
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">వ్యక్తుల వారీగా</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>వ్యక్తి</th><th>ఇచ్చినది</th><th>తిరిగి వచ్చినది</th><th>బకాయి</th></tr></thead>
+      <tbody>${personRows || '<tr><td colspan="4" class="empty-state">ఏ అడ్వాన్స్ లేదు</td></tr>'}</tbody>
+    </table></div>
+    
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">ఇచ్చిన అడ్వాన్సులు</h4>
+    ${renderEntriesTable(given)}
+    
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">తిరిగి వచ్చినవి</h4>
+    ${renderEntriesTable(received)}
+  `;
+}
+
+// ============== LABOUR ==============
+function renderLabour() {
+  const labourEntries = entries.filter(e => 
+    e.type === 'labour_advance' || e.type === 'labour_wage' || e.type === 'labour_payment'
+  );
+  
+  // Update filter dropdown
+  const labourNames = [...new Set(labourEntries.map(e => e.person || 'తెలియదు'))].sort();
+  const filterSel = document.getElementById('labourFilter');
+  const currentFilter = filterSel.value;
+  if (filterSel.options.length !== labourNames.length + 1) {
+    filterSel.innerHTML = '<option value="">అందరూ</option>' + 
+      labourNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    if (currentFilter) filterSel.value = currentFilter;
+  }
+  
+  const selectedName = filterSel.value;
+  const filtered = selectedName 
+    ? labourEntries.filter(e => (e.person || 'తెలియదు') === selectedName)
+    : labourEntries;
+  
+  // Group by person
+  const byPerson = {};
+  labourEntries.forEach(e => {
+    const p = e.person || 'తెలియదు';
+    if (!byPerson[p]) byPerson[p] = {advance: 0, wage: 0, paid: 0, items: []};
+    if (e.type === 'labour_advance') byPerson[p].advance += e.amount;
+    else if (e.type === 'labour_wage') byPerson[p].wage += e.amount;
+    else if (e.type === 'labour_payment') byPerson[p].paid += e.amount;
+    byPerson[p].items.push(e);
+  });
+  
+  // Overall totals
+  let totAdv = 0, totWage = 0, totPaid = 0;
+  Object.values(byPerson).forEach(d => {
+    totAdv += d.advance;
+    totWage += d.wage;
+    totPaid += d.paid;
+  });
+  const totBalance = totWage - totPaid - totAdv;
+  
+  if (labourEntries.length === 0) {
+    document.getElementById('labourSummary').innerHTML = `
+      <div class="empty-state">ఇంకా ఏ కూలీ entry లేదు.<br><br>
+      "కొత్త Entry" tab లో రకం → <strong>కూలీ అడ్వాన్స్</strong> / <strong>కూలీ - రోజు కూలి</strong> / <strong>కూలీ - Pay చేసినది</strong> select చేసి add చేయండి.</div>`;
+    return;
+  }
+  
+  // Top summary
+  let html = `
+    <div class="summary-grid">
+      <div class="stat-box" style="border-left-color:#7c3aed;"><div class="stat-label">మొత్తం కూలి</div><div class="stat-value amount">${fmt(totWage)}</div></div>
+      <div class="stat-box"><div class="stat-label">అడ్వాన్స్ ఇచ్చినది</div><div class="stat-value amount">${fmt(totAdv)}</div></div>
+      <div class="stat-box green"><div class="stat-label">Pay చేసినది</div><div class="stat-value amount">${fmt(totPaid)}</div></div>
+      <div class="stat-box gold"><div class="stat-label">మొత్తం బకాయి</div><div class="stat-value amount" style="color:${totBalance>0?'var(--red)':'var(--green)'}">${fmt(totBalance)}</div></div>
+    </div>
+  `;
+  
+  // Per-person summary table
+  const personRows = Object.entries(byPerson)
+    .filter(([p]) => !selectedName || p === selectedName)
+    .map(([p, d]) => {
+      const bal = d.wage - d.paid - d.advance;
+      return `<tr>
+        <td><strong>${escapeHtml(p)}</strong></td>
+        <td class="amount" style="color:#7c3aed">₹${fmt(d.wage)}</td>
+        <td class="amount">₹${fmt(d.advance)}</td>
+        <td class="amount income">₹${fmt(d.paid)}</td>
+        <td class="amount" style="color:${bal>0?'var(--red)':'var(--green)'}"><strong>₹${fmt(bal)}</strong></td>
+      </tr>`;
+    }).join('');
+  
+  html += `
+    <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">వ్యక్తుల వారీగా</h4>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>కూలీ పేరు</th>
+        <th>మొత్తం కూలి</th>
+        <th>అడ్వాన్స్</th>
+        <th>Pay చేసినది</th>
+        <th>బకాయి</th>
+      </tr></thead>
+      <tbody>${personRows}</tbody>
+    </table></div>
+  `;
+  
+  // Detailed entries per person (or filtered)
+  if (selectedName) {
+    const personData = byPerson[selectedName];
+    if (personData) {
+      html += `
+        <h4 style="margin:18px 0 10px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(selectedName)} - అన్ని Entries</h4>
+        ${renderEntriesTable(personData.items.sort((a,b) => b.date.localeCompare(a.date)))}
+      `;
+    }
+  } else {
+    // Show all by person
+    Object.entries(byPerson).forEach(([p, d]) => {
+      const bal = d.wage - d.paid - d.advance;
+      html += `
+        <div style="margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+          <div style="padding:12px 16px;background:#f3e8ff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:15px;color:#7c3aed;">${escapeHtml(p)}</strong>
+            <span style="font-size:13px;">కూలి: <strong>₹${fmt(d.wage)}</strong> | అడ్వాన్స్: ₹${fmt(d.advance)} | Pay: ₹${fmt(d.paid)} | <span style="color:${bal>0?'var(--red)':'var(--green)'}">బకాయి: <strong>₹${fmt(bal)}</strong></span></span>
+          </div>
+          ${renderEntriesTable(d.items.sort((a,b) => b.date.localeCompare(a.date)))}
+        </div>
+      `;
+    });
+  }
+  
+  document.getElementById('labourSummary').innerHTML = html;
+}
+
+// ============== PRINT / PDF ==============
+function printSection(section) {
+  // Render the active section
+  renderCurrentTab();
+  
+  // Build print content
+  const header = `
+    <div class="print-header">
+      <h2>నా ఖర్చుల పుస్తకం</h2>
+      <p>${({day:'రోజువారీ',week:'వారపు',month:'నెలవారీ',year:'వార్షిక',category:'వర్గం వారీగా',advance:'అడ్వాన్సుల',labour:'కూలీల'})[section]} నివేదిక • ముద్రణ తేదీ: ${teluguDate(todayStr())}</p>
+    </div>
+  `;
+  
+  const sourceEl = document.getElementById(section + 'Summary');
+  const printContent = header + sourceEl.innerHTML;
+  
+  // Use a print window for clean output
+  const win = window.open('', '_blank');
+  win.document.write(`
+    <!DOCTYPE html><html lang="te"><head><meta charset="UTF-8"><title>నివేదిక</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Tiro+Telugu&family=Hind+Guntur:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Hind Guntur', 'Noto Sans Telugu', sans-serif; padding: 24px; color: #2b2620; }
+      .print-header { text-align: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #2b2620; }
+      .print-header h2 { font-family: 'Tiro Telugu', serif; font-size: 24px; }
+      .print-header p { color: #7a6f5f; font-size: 13px; margin-top: 4px; }
+      h3, h4 { font-family: 'Tiro Telugu', serif; color: #c2410c; margin: 14px 0 10px; }
+      .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 10px; margin: 14px 0; }
+      .stat-box { border: 1px solid #e8dec9; border-left: 4px solid #c2410c; border-radius: 8px; padding: 12px; }
+      .stat-box.green { border-left-color: #166534; }
+      .stat-box.gold { border-left-color: #a16207; }
+      .stat-label { font-size: 11px; color: #7a6f5f; text-transform: uppercase; }
+      .stat-value { font-family: 'Tiro Telugu', serif; font-size: 20px; margin-top: 4px; }
+      .stat-value.amount::before { content: '₹'; }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+      th { background: #fdebd6; padding: 8px; text-align: left; color: #c2410c; border-bottom: 2px solid #e8dec9; font-size: 11px; text-transform: uppercase; }
+      td { padding: 8px; border-bottom: 1px solid #e8dec9; vertical-align: top; }
+      .amount { font-weight: 600; color: #991b1b; white-space: nowrap; }
+      .amount.income { color: #166534; }
+      .category-tag { background: #fdebd6; color: #c2410c; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+      .type-tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+      .type-expense { background: #fee2e2; color: #991b1b; }
+      .type-income { background: #dcfce7; color: #166534; }
+      .type-advance { background: #fef3c7; color: #92400e; }
+      .type-advance_received { background: #d1fae5; color: #065f46; }
+      .type-labour_advance { background: #ede9fe; color: #6d28d9; }
+      .type-labour_wage { background: #f3e8ff; color: #7c3aed; }
+      .type-labour_payment { background: #e0e7ff; color: #4338ca; }
+      .no-print, button { display: none !important; }
+      .table-wrap { overflow: visible; }
+      .empty-state { text-align: center; padding: 20px; color: #7a6f5f; font-style: italic; }
+      @page { margin: 1.5cm; }
+    </style></head><body>${printContent}
+    <script>window.onload = () => { setTimeout(() => window.print(), 500); }<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
+
+// ============== EXPORT / IMPORT ==============
+function exportData() {
+  const data = JSON.stringify({entries, exportedAt: new Date().toISOString()}, null, 2);
+  const blob = new Blob([data], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `expense_backup_${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ============== FILTERS ==============
+['dayFilter','weekFilter','monthFilter','yearFilter','catPeriod','labourFilter'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', renderCurrentTab);
+});
+
+// ============== INIT ==============
+loadData();
+loadDraft();
+if (!document.getElementById('entryDate').value) {
+  document.getElementById('entryDate').value = todayStr();
+}
+updateCategoryList();
+renderRecent();
+
+// Close modals on overlay click
+document.getElementById('deleteModal').addEventListener('click', (e) => {
+  if (e.target.id === 'deleteModal') closeDeleteModal();
+});
+document.getElementById('editModal').addEventListener('click', (e) => {
+  if (e.target.id === 'editModal') closeEditModal();
+});
+</script>
+
+</body>
+</html>
